@@ -1,21 +1,6 @@
-# NewTunes - Your Spotify Stats
+# NewTunes (formerly MySpotify)
 
 Discover your top tracks, artists, and recent listens from Spotify. Filter by last month, six months, or all time and share your profile with friends. No server-side storage - your access token stays in a cookie on your device.
-
-## Features
-
-- Top tracks and artists with quick time-range filters (4 weeks, 6 months, all-time)
-- Recent listens view
-- Clean, responsive UI built with Tailwind
-- Private by default — no database, no persistent user storage
-
-## Tech Stack
-
-- Next.js 15 (App Router)
-- React 19 + TypeScript
-- Tailwind CSS v4
-- Headless UI + Heroicons
-- Spotify Web API (implicit grant flow)
 
 ## Quick Start
 
