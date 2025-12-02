@@ -17,12 +17,6 @@ function classNames(...classes: Array<string | false | null | undefined>) {
   return classes.filter(Boolean).join(" ");
 }
 
-function getCookie(name: string) {
-  if (typeof document === "undefined") return null;
-  const match = document.cookie.match(new RegExp(`(?:^|; )${name}=([^;]*)`));
-  return match ? decodeURIComponent(match[1]) : null;
-}
-
 export default function Navbar() {
   const [userPicture, setUserPicture] = useState(
     "https://cdn.mkn.cx/myspotify/dev/profile.png"
@@ -32,7 +26,9 @@ export default function Navbar() {
   useEffect(() => {
     const picture = localStorage.getItem("ms-user-img");
     if (picture) setUserPicture(picture);
-    if (getCookie("ms-user-code")) setLoggedIn(true);
+    // Use localStorage to check login status (set by auth page when user info is stored)
+    const userName = localStorage.getItem("ms-user-name");
+    if (userName) setLoggedIn(true);
   }, []);
 
   return (
